@@ -115,3 +115,15 @@ padding: Δεν ορίζεται ρητά στο βασικό κλάσδιο (υ
 Layout (display): Δεν ορίζεται ρητά ως flex ή grid στο ίδιο το .site-footer (λειτουργεί ως απλό block στοιχείο, αν και περιέχει flex/absolute στοιχεία εσωτερικά).
 --------------------------------------------
 --------------------------------------------
+
+
+build/** linguist-vendored
+assets/** linguist-vendored
+pdf.min.js linguist-vendored
+pdf.worker.min.js linguist-vendored
+*.js linguist-vendored
+*.mjs linguist-vendored
+css/** linguist-vendored
+*.css linguist-vendored
+*.html linguist-detectable=true
+
