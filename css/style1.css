@@ -230,10 +230,16 @@ p {
     padding: 1px;
     padding-left: 10px;
     padding-bottom: 130px;
-    max-width: 70%;
-    height: 1px;
+    max-width: 45%;
+    height: auto;
     box-shadow: 3px 3px 6px;
     display: flow-root;
+    justify-content: center;
+    align-items: center;
+    overflow: auto;
+    text-align: center;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
 }
 
 .site-footer a {
@@ -356,7 +362,7 @@ p {
     border-width: 3px;
     padding: 3px;
     width: 580px;
-    height: 65px;
+    height: auto;
     box-shadow: 3px 3px 6px;
     padding-left: 20px;
     padding-right: 12px;
@@ -364,6 +370,12 @@ p {
     padding-top: 10px;
     margin-left: 115px;
     margin-top: 10px;
+    justify-content: center;
+    align-items: center;
+    overflow: auto;
+    text-align: center;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
 }
 
 .application {
@@ -379,7 +391,7 @@ p {
     border-width: 3px;
     padding: 3px;
     width: 580px;
-    height: 65px;
+    height: auto;
     box-shadow: 4px 4px 6px;
     padding-left: 20px;
     padding-right: 12px;
@@ -465,7 +477,7 @@ a {
     border-width: 3px;
     padding: 3px;
     width: 585px;
-    height: 365px;
+    height: auto;
     box-shadow: 3px 3px 6px;
     padding-left: 20px;
     padding-right: 12px;
@@ -486,7 +498,7 @@ a {
     border-width: 3px;
     padding: 22px;
     width: 580px;
-    height: 366px;
+    height: auto;
     box-shadow: 4px 4px 6px;
     padding-top: 10px;
     padding-right: 1px;
