@@ -15,14 +15,25 @@ body {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+    overflow-x: hidden;
 }
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* ===================== HEADER / NAV ===================== */
 
 .site-header {
     background-color: #001d2c;
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    padding: 1px 4px;
+    gap: 10px;
+    padding: 8px 16px;
     border-style: inset;
     border-radius: none;
     border-top: #080f1b;
@@ -32,13 +43,20 @@ body {
     width: 100%;
 }
 
+#Logo {
+    width: clamp(56px, 7vw, 100px);
+    height: auto;
+}
+
 .main-nav {
     background-color: #001d2c;
     display: flex;
-    flex-direction: row;
+    flex-flow: row wrap;
     justify-content: center;
     align-items: center;
     column-gap: 12px;
+    row-gap: 10px;
+    flex: 1 1 auto;
 }
 
 .odd {
@@ -60,11 +78,10 @@ body {
     font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
     font-style: normal;
     font-weight: 600;
-    font-size: 16px;
+    font-size: clamp(14px, 1.4vw, 16px);
     text-decoration: none;
     white-space: nowrap;
 }
-
 
 #LExercise,
 #Units {
@@ -74,6 +91,11 @@ body {
     font-style: normal;
     font-weight: 600;
     font-size: 13px;
+}
+
+.dropdown1,
+.dropdown2 {
+    position: relative;
 }
 
 .drpd {
@@ -106,10 +128,13 @@ body {
 .dropdown1 a,
 .dropdown2 a {
     display: none;
-    position: relative;
+    position: absolute;
+    left: 0;
+    top: 100%;
     z-index: 10;
-    width: 0;
+    width: max-content;
     min-width: 100%;
+    max-width: 90vw;
     padding: 10px 12px;
     background-color: #001d2c;
     border: 1px solid #001d2c;
@@ -119,6 +144,27 @@ body {
     letter-spacing: 0.04em;
     text-decoration: none;
     white-space: nowrap;
+}
+
+/* stack the dropdown entries instead of overlapping one another */
+.dropdown1 a:nth-of-type(1),
+.dropdown2 a:nth-of-type(1) {
+    top: 100%;
+}
+
+.dropdown1 a:nth-of-type(2),
+.dropdown2 a:nth-of-type(2) {
+    top: calc(100% + 36px);
+}
+
+.dropdown1 a:nth-of-type(3),
+.dropdown2 a:nth-of-type(3) {
+    top: calc(100% + 72px);
+}
+
+.dropdown1 a:nth-of-type(4),
+.dropdown2 a:nth-of-type(4) {
+    top: calc(100% + 108px);
 }
 
 .dropdown1 a:last-child,
@@ -143,6 +189,8 @@ body {
     cursor: pointer;
 }
 
+/* ===================== MAIN CONTENT ===================== */
+
 .main-content {
     background-color: #080f1b;
     flex: 1;
@@ -152,6 +200,8 @@ body {
     background-color: #080f1b;
     font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
     font-style: normal;
+    padding: clamp(16px, 4vw, 40px) clamp(16px, 5vw, 60px) 0;
+    text-align: center;
 }
 
 #circus {
@@ -162,19 +212,21 @@ body {
     color: #F8F8F8;
     font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
     font-style: normal;
-    font-size: 45px;
+    font-size: clamp(28px, 5vw, 45px);
+    overflow-wrap: break-word;
 }
 
 #h201 {
     color: #F8F8F8;
     font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
     font-style: normal;
-    font-size: 25px;
+    font-size: clamp(16px, 2.6vw, 25px);
 
     display: inline-block;
     white-space: nowrap;
     overflow: hidden;
     width: 0;
+    max-width: 100%;
 
     animation:
         typing 4s steps(57) 1s forwards;
@@ -195,6 +247,7 @@ p {
     font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
     font-style: normal;
     font-size: 16px;
+    overflow-wrap: break-word;
 }
 
 #ps {
@@ -214,11 +267,16 @@ p {
 .container {
     background-color: #080f1b;
     height: auto;
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 clamp(12px, 3vw, 32px);
 }
 
 .about-intro {
     font-size: x-large;
     margin: auto;
+    margin-bottom: 24px;
     background-color: #002c43bd;
     border-style: groove;
     border-radius: 20px;
@@ -229,8 +287,8 @@ p {
     border-width: 3px;
     padding: 1px;
     padding-left: 10px;
-    padding-bottom: 130px;
-    max-width: 45%;
+    width: 100%;
+    max-width: 700px;
     height: auto;
     box-shadow: 3px 3px 6px;
     display: flow-root;
@@ -244,6 +302,10 @@ p {
 
 .site-footer a {
     text-decoration: none;
+}
+
+img {
+    margin: auto;
 }
 
 .about-intro:hover {
@@ -285,13 +347,10 @@ p {
     float: inline-start;
     margin-top: 20px;
     margin-right: 5px;
+    max-width: 40%;
 }
 
 .about.logo {
-    background-color: #002c43bd;
-}
-
-.features-section {
     background-color: #002c43bd;
 }
 
@@ -314,12 +373,7 @@ p {
     font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
     font-style: normal;
     font-size: 16px;
-}
-
-.feature {
-    background-color: #002c43bd;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-    font-style: normal;
+    padding-left: 1em;
 }
 
 .footer-links li::marker {
@@ -344,59 +398,99 @@ p {
     font-size: 18px;
 }
 
-.container2 {
+/* ===================== FEATURE CARDS (grid) ===================== */
+
+.features-section {
     background-color: #080f1b;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-    font-style: normal;
-    font-size: 15px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: clamp(20px, 4vw, 40px);
+    padding: clamp(16px, 3vw, 32px) 0;
 }
 
-.definition {
+.learning-results,
+.feature,
+.definition,
+.application {
     background-color: #002c43bd;
     border-style: groove;
     border-radius: 20px;
     border-top: #080f1b;
     border-bottom: #080f1b;
-    border-right: #080f1b;
     border-color: #108dcc;
     border-width: 3px;
-    padding: 3px;
-    width: 580px;
-    height: auto;
     box-shadow: 3px 3px 6px;
-    padding-left: 20px;
-    padding-right: 12px;
-    padding-bottom: 320px;
-    padding-top: 10px;
-    margin-left: 115px;
-    margin-top: 10px;
-    justify-content: center;
-    align-items: center;
+    padding: clamp(16px, 3vw, 24px);
+    width: 100%;
+    height: auto;
     overflow: auto;
     text-align: center;
     word-wrap: break-word;
     overflow-wrap: break-word;
 }
 
-.application {
-    margin-top: -330px;
-    margin-left: 750px;
+.content-section {
     background-color: #002c43bd;
     border-style: groove;
     border-radius: 20px;
+    border-right: #080f1b;
     border-top: #080f1b;
-    border-bottom: #080f1b;
     border-left: #080f1b;
     border-color: #108dcc;
     border-width: 3px;
-    padding: 3px;
-    width: 580px;
-    height: auto;
     box-shadow: 4px 4px 6px;
-    padding-left: 20px;
-    padding-right: 12px;
-    padding-bottom: 320px;
-    padding-top: 10px;
+    padding: clamp(16px, 3vw, 24px);
+    width: 100%;
+    height: auto;
+    grid-column: 1 / -1;
+    overflow: auto;
+    text-align: center;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+.content-section .lsts {
+    text-align: left;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+#span1,
+#span2,
+#span3,
+#span4,
+#span5,
+#span6 {
+    display: block;
+    width: 100%;
+    background-color: #080f1b;
+    padding: 10px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+}
+
+#ic {
+    border-style: initial;
+    border-radius: 20px;
+}
+
+/* ===================== "WHAT IS LOGIC DESIGN" / APPLICATION ===================== */
+
+.container2 {
+    background-color: #080f1b;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-style: normal;
+    font-size: 15px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: clamp(20px, 4vw, 40px);
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 clamp(12px, 3vw, 32px);
+}
+
+.application .app-logo {
+    margin: 12px auto 0;
 }
 
 .section-title {
@@ -406,11 +500,14 @@ p {
     font-size: 18px;
 }
 
+/* ===================== FOOTER ===================== */
+
 .site-footer {
     background-color: #001d2c;
     font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
     font-style: normal;
     width: 100%;
+    padding: clamp(16px, 3vw, 32px) clamp(16px, 4vw, 48px);
 }
 
 #h301 {
@@ -418,23 +515,37 @@ p {
     font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
     font-style: normal;
     font-size: 18px;
-    padding-left: 8px;
-    margin-top: -1px;
+    text-align: center;
+    padding: 8px 0;
 }
 
 .footer-top {
     background-color: #001d2c;
+    display: flex;
+    justify-content: center;
 }
 
 .footer-links {
     color: #108dcc;
     background-color: #001d2c;
+    display: flex;
+    justify-content: center;
+}
+
+.sundesmoi {
+    background-color: #001d2c;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin: 10px 0;
 }
 
 .flsts {
     color: #108dcc;
     font-weight: 600;
-    padding: 1px;
+    padding: 4px 1px;
+    display: inline-block;
 }
 
 a {
@@ -450,7 +561,7 @@ a {
 
 .footer-bottom {
     background-color: #001d2c;
-    padding-left: 630px;
+    text-align: center;
     padding-bottom: 1px;
 }
 
@@ -459,149 +570,6 @@ a {
     font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
     font-style: normal;
     font-size: 16px;
-}
-
-.features-section {
-    background-color: #080f1b;
-}
-
-.learning-results {
-    margin-top: 20px;
-    background-color: #002c43bd;
-    border-style: groove;
-    border-radius: 20px;
-    border-top: #080f1b;
-    border-bottom: #080f1b;
-    border-right: #080f1b;
-    border-color: #108dcc;
-    border-width: 3px;
-    padding: 3px;
-    width: 585px;
-    height: auto;
-    box-shadow: 3px 3px 6px;
-    padding-left: 20px;
-    padding-right: 12px;
-    padding-bottom: 320px;
-    padding-top: 10px;
-    margin-left: 115px;
-}
-
-.feature {
-    margin-top: -365px;
-    background-color: #002c43bd;
-    border-style: groove;
-    border-radius: 20px;
-    border-top: #080f1b;
-    border-bottom: #080f1b;
-    border-left: #080f1b;
-    border-color: #108dcc;
-    border-width: 3px;
-    padding: 22px;
-    width: 580px;
-    height: auto;
-    box-shadow: 4px 4px 6px;
-    padding-top: 10px;
-    padding-right: 1px;
-    padding-bottom: 0%;
-    margin-left: 750px;
-    margin-bottom: 520px;
-    margin-right: 190px;
-}
-
-.content-section {
-    margin-top: -515px;
-    background-color: #002c43bd;
-    border-style: groove;
-    border-radius: 20px;
-    border-right: #080f1b;
-    border-top: #080f1b;
-    border-left: #080f1b;
-    border-color: #108dcc;
-    border-width: 3px;
-    padding: 22px;
-    width: 1220px;
-    height: 355px;
-    box-shadow: 4px 4px 6px;
-    padding-top: 2px;
-    padding-right: 1px;
-    padding-bottom: 430px;
-    margin-left: 115px;
-}
-
-#span1 {
-    background-color: #080f1b;
-    padding-top: 10px;
-    padding-left: 10px;
-    padding-right: 944px;
-    padding-bottom: 10px;
-    border-radius: 10px;
-    margin-bottom: 8px;
-}
-
-#span2 {
-    background-color: #080f1b;
-    padding-top: 10px;
-    padding-left: 10px;
-    padding-right: 988px;
-    padding-bottom: 10px;
-    border-radius: 10px;
-    margin-bottom: 8px;
-}
-
-
-#span3 {
-    background-color: #080f1b;
-    padding-top: 10px;
-    padding-left: 10px;
-    padding-right: 994px;
-    padding-bottom: 10px;
-    border-radius: 10px;
-    margin-bottom: 8px;
-}
-
-#span4 {
-    background-color: #080f1b;
-    padding-top: 10px;
-    padding-left: 10px;
-    padding-right: 844px;
-    padding-bottom: 10px;
-    border-radius: 10px;
-    margin-bottom: 8px;
-}
-
-#span5 {
-    background-color: #080f1b;
-    padding-top: 10px;
-    padding-left: 10px;
-    padding-right: 867px;
-    padding-bottom: 10px;
-    border-radius: 10px;
-    margin-bottom: 8px;
-}
-
-#span6 {
-    background-color: #080f1b;
-    padding-top: 10px;
-    padding-left: 10px;
-    padding-right: 739px;
-    padding-bottom: 10px;
-    border-radius: 10px;
-    margin-bottom: 8px;
-}
-
-
-#ic {
-    border-style: initial;
-    border-radius: 20px;
-}
-
-.sundesmoi {
-    background-color: #001d2c;
-    margin-left: 950px;
-    display: flexbox;
-    align-items: center;
-    position: absolute;
-    margin-top: -110px;
 }
 
 .flsts:hover {
@@ -629,4 +597,58 @@ a {
     animation-name: AnimLogo;
     animation-duration: 4s;
     animation-iteration-count: 1;
+}
+
+/* ===================== CLEARFIX ===================== */
+
+.about-intro::after,
+.container::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+/* ===================== RESPONSIVE BREAKPOINTS ===================== */
+
+@media (max-width: 900px) {
+    .main-nav {
+        justify-content: flex-start;
+    }
+
+    .about-intro {
+        max-width: 100%;
+    }
+
+    .figure {
+        float: none;
+        margin: 0 auto 10px;
+        max-width: 60%;
+    }
+}
+
+@media (max-width: 600px) {
+    .site-header {
+        justify-content: center;
+    }
+
+    .main-nav {
+        justify-content: center;
+    }
+
+    .odd a,
+    .drpd {
+        padding: 0 10px;
+        font-size: 12px;
+    }
+
+    .features-section,
+    .container2 {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-bottom,
+    .footer-top,
+    .footer-links {
+        text-align: center;
+    }
 }
