@@ -211,10 +211,9 @@ img {
     border-radius: 2px;
 }
 
-/* ===================== MAIN CONTENT ===================== */
-
 .main-content {
     background-color: #080f1b;
+    flex: 1;
 }
 
 .intro {
