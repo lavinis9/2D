@@ -15,23 +15,30 @@
         <a href="../index.html">
             <img src="../assets/new assets/gld-logo-original-880.png" alt="Logo" width="100" id="Logo">
         </a>
-
+        <input type="checkbox" id="menu-toggle" class="menu-toggle">
+        <label for="menu-toggle" class="hamburger" aria-label="Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </label>
         <nav class="main-nav">
             <button class="odd">
                 <a href="../index.html">Αρχική</a>
             </button>
             <div class="dropdown2">
+                <input type="checkbox" id="dd-units" class="dd-toggle">
+                <label for="dd-units" class="drpd">ΚΕΦΑΛΑΙΟ</label>
                 <div id="Units" onchange="openPDF(this.value)">
-                    <button class="drpd">ΕΝΟΤΗΤΕΣ</button>
-                    <a href="../pdfjs/web/viewer.html?file=../../units/Uni1.pdf" target="_blank">ΠΡΩΤΗ</a>
-                    <a href="../pdfjs/web/viewer.html?file=../../units/Uni2.pdf" target="_blank">ΔΕΥΤΕΡΗ</a>
-                    <a href="../pdfjs/web/viewer.html?file=../../units/Uni3.pdf" target="_blank">ΤΡΙΤΗ</a>
-                    <a href="../pdfjs/web/viewer.html?file=../../units/Uni4.pdf" target="_blank">ΤΕΤΑΡΤΗ</a>
+                    <a href="../pdfjs/web/viewer.html?file=../../units/Uni1.pdf" target="_blank">ΠΡΩΤΟ</a>
+                    <a href="../pdfjs/web/viewer.html?file=../../units/Uni2.pdf" target="_blank">ΔΕΥΤΕΡΟ</a>
+                    <a href="../pdfjs/web/viewer.html?file=../../units/Uni3.pdf" target="_blank">ΤΡΙΤΟ</a>
+                    <a href="../pdfjs/web/viewer.html?file=../../units/Uni4.pdf" target="_blank">ΤΕΤΑΡΤΟ</a>
                 </div>
             </div>
             <div class="dropdown1">
+                <input type="checkbox" id="dd-exercises" class="dd-toggle">
+                <label for="dd-exercises" class="drpd">ΛΥΜΕΝΕΣ ΑΣΚΗΣΕΙΣ</label>
                 <div id="LExercise" onchange="openPDF(this.value)">
-                    <button class="drpd">ΛΥΜΕΝΕΣ ΑΣΚΗΣΕΙΣ</button>
                     <a href="../pdfjs/web/viewer.html?file=../../exercises/E1.pdf" target="_blank">ΠΡΩΤΕΣ</a>
                     <a href="../pdfjs/web/viewer.html?file=../../exercises/E2.pdf" target="_blank">ΔΕΥΤΕΡΕΣ</a>
                     <a href="../pdfjs/web/viewer.html?file=../../exercises/E3.pdf" target="_blank">ΤΡΙΤΕΣ</a>
@@ -68,7 +75,6 @@
             </p>
         </section>
         <br>
-        <hr>
         <div class="main-div">
             <div class="diii">
                 <h4>35+</h4>
@@ -83,7 +89,6 @@
                 <p><big>Ελληνικό Περιεχόμενο!</big></p>
             </div>
         </div>
-        <hr>
         <div class="O102">
             <div class="firstdiv">
                 <figure class="figure">
@@ -129,11 +134,14 @@
         </section>
         <br>
         <hr>
+        <br>
         <div class="footer-credits">
             <p id="ps3">Special Thanks to University of Ioannina (UoI)</p>
+            <br>
             <a href="https://uoi.gr" target="_blank">
                 <img src="../assets/UOI.png" alt="UoI" width="180" id="ic" height="200">
             </a>
+            <br>
             <hr>
         </div>
         <div class="footer-bottom">
